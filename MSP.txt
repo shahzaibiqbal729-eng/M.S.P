@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Manju  ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(to top, #fbc2eb, #a6c1ee);
+  height: 100vh;
+}
+
+/* Text */
+h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 65px;
+  margin-top: 50px;
+  color: #800040;
+}
+
+h2 {
+  font-size: 28px;
+  color: #660033;
+}
+
+button {
+  padding: 15px 35px;
+  font-size: 20px;
+  border: none;
+  border-radius: 40px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+#yes {
+  background: #ff3399;
+  color: white;
+  margin-right: 20px;
+}
+
+#no {
+  background: #660033;
+  color: white;
+  position: absolute;
+}
+
+/* Tree Image */
+.tree {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 500px;
+}
+
+/* Falling Flowers */
+.flower {
+  position: absolute;
+  font-size: 25px;
+  animation: fall 8s linear infinite;
+}
+
+@keyframes fall {
+  0% { transform: translateY(-10vh); opacity: 1; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+
+/* Butterflies */
+.butterfly {
+  position: absolute;
+  font-size: 30px;
+  animation: fly 12s linear infinite;
+}
+
+@keyframes fly {
+  0% { transform: translateY(100vh) translateX(0); opacity: 1; }
+  100% { transform: translateY(-10vh) translateX(200px); opacity: 0; }
+}
+
+/* Fairy Lights */
+.light {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: gold;
+  border-radius: 50%;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { opacity: 0.3; }
+  to { opacity: 1; box-shadow: 0 0 10px gold; }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Arisha Shahid 💖</h1>
+<h2>Under this magical tree of love...</h2>
+<h2>Will You Marry Me? 🌸</h2>
+
+<button id="yes" onclick="celebrate()">YES 💕</button>
+<button id="no" onmouseover="moveButton()">NO 😜</button>
+
+<!-- Tree Image (Free Romantic Tree PNG from internet) -->
+<img src="https://pngimg.com/uploads/tree/tree_PNG92714.png" class="tree">
+
+<audio id="bgMusic" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Play music
+document.body.addEventListener("click", function() {
+  document.getElementById("bgMusic").play();
+});
+
+// Moving NO button
+function moveButton() {
+  const btn = document.getElementById("no");
+  btn.style.top = Math.random() * window.innerHeight + "px";
+  btn.style.left = Math.random() * window.innerWidth + "px";
+}
+
+// Falling flowers
+setInterval(() => {
+  let flower = document.createElement("div");
+  flower.className = "flower";
+  flower.innerHTML = ["🌸","🌺","🌷","🌼"][Math.floor(Math.random()*4)];
+  flower.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(flower);
+
+  setTimeout(() => {
+    flower.remove();
+  }, 8000);
+}, 700);
+
+// Butterflies
+setInterval(() => {
+  let butterfly = document.createElement("div");
+  butterfly.className = "butterfly";
+  butterfly.innerHTML = "🦋";
+  butterfly.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(butterfly);
+
+  setTimeout(() => {
+    butterfly.remove();
+  }, 12000);
+}, 1500);
+
+// Fairy lights on tree
+for (let i = 0; i < 40; i++) {
+  let light = document.createElement("div");
+  light.className = "light";
+  light.style.left = (40 + Math.random()*20) + "vw";
+  light.style.top = (50 + Math.random()*20) + "vh";
+  document.body.appendChild(light);
+}
+
+// Celebration
+function celebrate() {
+  alert("Our love blossoms forever! 🌸💖✨");
+}
+</script>
+
+</body>
+</html>
